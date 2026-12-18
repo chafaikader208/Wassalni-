@@ -1,0 +1,146 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f5b900">
+  <title>WASSALNI - وصّلني</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+      font-family: Arial, sans-serif;
+    }
+
+    body {
+      margin: 0;
+      background: #fff;
+      color: #222;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .app {
+      width: 100%;
+      max-width: 430px;
+      padding: 25px;
+      text-align: center;
+    }
+
+    .logo {
+      background: #f5b900;
+      padding: 35px 15px;
+      border-radius: 25px;
+      margin-bottom: 35px;
+      box-shadow: 0 8px 20px #0002;
+    }
+
+    .logo h1 {
+      font-size: 38px;
+      margin: 0;
+      font-weight: 900;
+      color: #222;
+    }
+
+    .logo p {
+      margin: 10px 0 0;
+      font-size: 19px;
+      font-weight: bold;
+    }
+
+    h2 {
+      font-size: 26px;
+      margin-bottom: 10px;
+    }
+
+    .description {
+      color: #777;
+      margin-bottom: 30px;
+    }
+
+    .choice {
+      display: block;
+      width: 100%;
+      padding: 25px 15px;
+      margin: 18px 0;
+      border: 2px solid #f5b900;
+      border-radius: 20px;
+      background: #fff9e6;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    .choice:hover {
+      background: #f5b900;
+      transform: scale(1.02);
+    }
+
+    .choice .emoji {
+      font-size: 42px;
+    }
+
+    .choice h3 {
+      font-size: 23px;
+      margin: 12px 0 5px;
+    }
+
+    .choice p {
+      color: #666;
+      margin: 0;
+    }
+
+    footer {
+      margin-top: 35px;
+      color: #999;
+      font-size: 13px;
+    }
+  </style>
+</head>
+
+<body>
+  <main class="app">
+
+    <header class="logo">
+      <h1>WASSALNI</h1>
+      <p>وصّلني</p>
+      <p>نوصلك وين تحب 🚕</p>
+    </header>
+
+    <h2>مرحبا بك!</h2>
+    <p class="description">كيف تحب تستعمل التطبيق؟</p>
+
+    <button class="choice" onclick="choose('rider')">
+      <div class="emoji">👤</div>
+      <h3>أنا زبون</h3>
+      <p>أطلب سيارة وأذهب إلى وجهتي</p>
+    </button>
+
+    <button class="choice" onclick="choose('driver')">
+      <div class="emoji">🚕</div>
+      <h3>أنا سائق</h3>
+      <p>استقبل الطلبات وابدأ العمل</p>
+    </button>
+
+    <footer>
+      WASSALNI © 2026
+      <br>
+      جميع الحقوق محفوظة
+    </footer>
+
+  </main>
+
+  <script>
+    function choose(role) {
+      if (role === "rider") {
+        alert("مرحبا بك! أنت في فضاء الزبون.");
+      } else {
+        alert("مرحبا بك! أنت في فضاء السائق.");
+      }
+    }
+  </script>
+
+</body>
+</html>
