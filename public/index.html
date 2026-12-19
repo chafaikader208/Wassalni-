@@ -2,145 +2,206 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#f5b900">
-  <title>WASSALNI - وصّلني</title>
-
-  <style>
-    * {
-      box-sizing: border-box;
-      font-family: Arial, sans-serif;
-    }
-
-    body {
-      margin: 0;
-      background: #fff;
-      color: #222;
-      min-height: 100vh;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-    }
-
-    .app {
-      width: 100%;
-      max-width: 430px;
-      padding: 25px;
-      text-align: center;
-    }
-
-    .logo {
-      background: #f5b900;
-      padding: 35px 15px;
-      border-radius: 25px;
-      margin-bottom: 35px;
-      box-shadow: 0 8px 20px #0002;
-    }
-
-    .logo h1 {
-      font-size: 38px;
-      margin: 0;
-      font-weight: 900;
-      color: #222;
-    }
-
-    .logo p {
-      margin: 10px 0 0;
-      font-size: 19px;
-      font-weight: bold;
-    }
-
-    h2 {
-      font-size: 26px;
-      margin-bottom: 10px;
-    }
-
-    .description {
-      color: #777;
-      margin-bottom: 30px;
-    }
-
-    .choice {
-      display: block;
-      width: 100%;
-      padding: 25px 15px;
-      margin: 18px 0;
-      border: 2px solid #f5b900;
-      border-radius: 20px;
-      background: #fff9e6;
-      cursor: pointer;
-      transition: 0.2s;
-    }
-
-    .choice:hover {
-      background: #f5b900;
-      transform: scale(1.02);
-    }
-
-    .choice .emoji {
-      font-size: 42px;
-    }
-
-    .choice h3 {
-      font-size: 23px;
-      margin: 12px 0 5px;
-    }
-
-    .choice p {
-      color: #666;
-      margin: 0;
-    }
-
-    footer {
-      margin-top: 35px;
-      color: #999;
-      font-size: 13px;
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#16834a">
+<title>WASSALNI - وصّلني</title>
+<style>
+*{box-sizing:border-box;font-family:Arial,sans-serif}
+body{margin:0;background:#f2f7f3;color:#222}
+header{background:#16834a;color:white;text-align:center;padding:25px}
+header h1{margin:0;font-size:32px}
+main{max-width:600px;margin:20px auto;padding:15px}
+.card{background:white;padding:20px;border-radius:15px;margin-bottom:15px;box-shadow:0 3px 12px #0001}
+h2{color:#16834a;margin-top:0}
+input,select{width:100%;padding:14px;margin:7px 0 12px;border:1px solid #ddd;border-radius:9px;font-size:16px}
+button{width:100%;padding:14px;background:#16834a;color:white;border:0;border-radius:9px;font-size:16px;margin:5px 0;cursor:pointer}
+.secondary{background:#555}
+.trip{border:1px solid #ddd;border-radius:10px;padding:12px;margin:10px 0}
+.hidden{display:none}
+#message{padding:12px;border-radius:8px;margin:10px 0;white-space:pre-wrap}
+</style>
 </head>
-
 <body>
-  <main class="app">
+<header>
+<h1>WASSALNI 🚕</h1>
+<p>وصّلني — نوصلك وين تحب</p>
+</header>
+<main>
+<div id="message" class="hidden"></div>
 
-    <header class="logo">
-      <h1>WASSALNI</h1>
-      <p>وصّلني</p>
-      <p>نوصلك وين تحب 🚕</p>
-    </header>
+<section id="auth">
+<div class="card">
+<h2>تسجيل الدخول</h2>
+<input id="loginPhone" placeholder="رقم الهاتف">
+<input id="loginPassword" type="password" placeholder="كلمة المرور">
+<button onclick="login()">دخول</button>
+</div>
 
-    <h2>مرحبا بك!</h2>
-    <p class="description">كيف تحب تستعمل التطبيق؟</p>
+<div class="card">
+<h2>حساب جديد</h2>
+<input id="name" placeholder="الاسم الكامل">
+<input id="phone" placeholder="رقم الهاتف">
+<input id="password" type="password" placeholder="كلمة المرور">
+<select id="role">
+<option value="customer">زبون</option>
+<option value="driver">سائق</option>
+</select>
+<button onclick="register()">إنشاء حساب</button>
+</div>
+</section>
 
-    <button class="choice" onclick="choose('rider')">
-      <div class="emoji">👤</div>
-      <h3>أنا زبون</h3>
-      <p>أطلب سيارة وأذهب إلى وجهتي</p>
-    </button>
+<section id="app" class="hidden">
+<div class="card">
+<h2>مرحبا <span id="welcome"></span> 👋</h2>
+<p id="accountType"></p>
+<button class="secondary" onclick="logout()">تسجيل الخروج</button>
+</div>
 
-    <button class="choice" onclick="choose('driver')">
-      <div class="emoji">🚕</div>
-      <h3>أنا سائق</h3>
-      <p>استقبل الطلبات وابدأ العمل</p>
-    </button>
+<div id="customer" class="card hidden">
+<h2>🚕 اطلب سيارة</h2>
+<input id="pickup" placeholder="مكان الانطلاق">
+<input id="destination" placeholder="الوجهة">
+<input id="price" type="number" min="1" placeholder="السعر بالدينار">
+<button onclick="createTrip()">إرسال الطلب</button>
+</div>
 
-    <footer>
-      WASSALNI © 2026
-      <br>
-      جميع الحقوق محفوظة
-    </footer>
+<div class="card">
+<h2 id="listTitle">الرحلات</h2>
+<button onclick="loadTrips()">تحديث الرحلات</button>
+<div id="trips">لا توجد رحلات معروضة.</div>
+</div>
+</section>
+</main>
 
-  </main>
+<script>
+let token=localStorage.getItem("wassalni_token");
+let user=null;
 
-  <script>
-    function choose(role) {
-      if (role === "rider") {
-        alert("مرحبا بك! أنت في فضاء الزبون.");
-      } else {
-        alert("مرحبا بك! أنت في فضاء السائق.");
-      }
-    }
-  </script>
+function message(t,error=false){
+ const m=document.getElementById("message");
+ m.textContent=t;
+ m.style.background=error?"#ffe1e1":"#dff5e6";
+ m.style.color=error?"#a00":"#176b39";
+ m.classList.remove("hidden");
+}
 
+async function request(url,options={}){
+ const headers={"Content-Type":"application/json"};
+ if(token) headers.Authorization="Bearer "+token;
+ const res=await fetch(url,{...options,headers});
+ const data=await res.json().catch(()=>({}));
+ if(!res.ok) throw new Error(data.message||data.error||"حدث خطأ");
+ return data;
+}
+
+async function register(){
+ const name=document.getElementById("name").value.trim();
+ const phone=document.getElementById("phone").value.trim();
+ const password=document.getElementById("password").value;
+ const role=document.getElementById("role").value;
+ if(!name||!phone||!password)return message("أكمل جميع المعلومات",true);
+ try{
+  await request("/api/register",{method:"POST",body:JSON.stringify({name,phone,password,role})});
+  message("تم إنشاء الحساب. سجل الدخول الآن.");
+ }catch(e){message(e.message,true);}
+}
+
+async function login(){
+ const phone=document.getElementById("loginPhone").value.trim();
+ const password=document.getElementById("loginPassword").value;
+ try{
+  const data=await request("/api/login",{method:"POST",body:JSON.stringify({phone,password})});
+  if(!data.token)throw new Error("لم يصل رمز الدخول من الخادم");
+  token=data.token;
+  localStorage.setItem("wassalni_token",token);
+  await openApp();
+  message("مرحبا بك في وصّلني");
+ }catch(e){message(e.message,true);}
+}
+
+async function openApp(){
+ user=await request("/api/me");
+ document.getElementById("auth").classList.add("hidden");
+ document.getElementById("app").classList.remove("hidden");
+ document.getElementById("welcome").textContent=user.name||"";
+ const driver=user.role==="driver";
+ document.getElementById("accountType").textContent=driver?"حساب سائق":"حساب زبون";
+ document.getElementById("customer").classList.toggle("hidden",driver);
+ document.getElementById("listTitle").textContent=driver?"الطلبات المتاحة":"رحلاتي";
+ await loadTrips();
+}
+
+async function createTrip(){
+ const pickup=document.getElementById("pickup").value.trim();
+ const destination=document.getElementById("destination").value.trim();
+ const price=Number(document.getElementById("price").value);
+ if(!pickup||!destination||price<=0)return message("أدخل جميع معلومات الرحلة",true);
+ try{
+  await request("/api/trips",{method:"POST",body:JSON.stringify({pickup,destination,price})});
+  message("تم إرسال طلبك بنجاح");
+  document.getElementById("pickup").value="";
+  document.getElementById("destination").value="";
+  document.getElementById("price").value="";
+  await loadTrips();
+ }catch(e){message(e.message,true);}
+}
+
+async function loadTrips(){
+ try{
+  const data=await request("/api/trips");
+  const box=document.getElementById("trips");
+  box.replaceChildren();
+  if(!Array.isArray(data)||data.length===0){
+   box.textContent="لا توجد رحلات حاليا";
+   return;
+  }
+  data.forEach(trip=>{
+   const card=document.createElement("div");
+   card.className="trip";
+   const p=document.createElement("p");
+   p.textContent="من: "+(trip.pickup||"");
+   card.appendChild(p);
+   const d=document.createElement("p");
+   d.textContent="إلى: "+(trip.destination||"");
+   card.appendChild(d);
+   const price=document.createElement("p");
+   price.textContent="السعر: "+(trip.price||0)+" دج";
+   card.appendChild(price);
+   const status=document.createElement("p");
+   status.textContent="الحالة: "+(trip.status||"");
+   card.appendChild(status);
+   if(user.role==="driver"&&trip.status==="pending"){
+    const btn=document.createElement("button");
+    btn.textContent="قبول الرحلة";
+    btn.onclick=async()=>{
+     try{
+      await request("/api/trips/"+encodeURIComponent(trip.id)+"/accept",{method:"POST"});
+      message("تم قبول الرحلة");
+      await loadTrips();
+     }catch(e){message(e.message,true);}
+    };
+    card.appendChild(btn);
+   }
+   box.appendChild(card);
+  });
+ }catch(e){message(e.message,true);}
+}
+
+function logout(){
+ localStorage.removeItem("wassalni_token");
+ token=null;user=null;
+ document.getElementById("app").classList.add("hidden");
+ document.getElementById("auth").classList.remove("hidden");
+ message("تم تسجيل الخروج");
+}
+
+if(token){
+ openApp().catch(()=>{
+  logout();
+  message("انتهت الجلسة، سجل الدخول من جديد",true);
+ });
+}
+</script>
 </body>
 </html>
